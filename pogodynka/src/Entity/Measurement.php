@@ -52,7 +52,7 @@ class Measurement
         return $this->date;
     }
 
-    public function setDate(\DateTime $date): static
+    public function setDate(?\DateTime $date): static
     {
         $this->date = $date;
 
@@ -64,7 +64,7 @@ class Measurement
         return $this->celsius;
     }
 
-    public function setCelsius(string $celsius): static
+    public function setCelsius(?string $celsius): static
     {
         $this->celsius = $celsius;
 
@@ -76,7 +76,7 @@ class Measurement
         return $this->humidity;
     }
 
-    public function setHumidity(string $humidity): static
+    public function setHumidity(?string $humidity): static
     {
         $this->humidity = $humidity;
 
@@ -88,7 +88,7 @@ class Measurement
         return $this->pressure;
     }
 
-    public function setPressure(string $pressure): static
+    public function setPressure(?string $pressure): static
     {
         $this->pressure = $pressure;
 

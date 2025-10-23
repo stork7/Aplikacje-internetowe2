@@ -1,0 +1,71 @@
+App\Entity\Location:
+    properties:
+        city:
+            - NotBlank:
+                  message: 'City name cannot be empty.'
+                  groups: [new, edit]
+            - Length:
+                  min: 2
+                  max: 255
+                  minMessage: 'City name must have at least {{ limit }} characters.'
+                  maxMessage: 'City name cannot exceed {{ limit }} characters.'
+                  groups: [new, edit]
+
+        country:
+            - NotBlank:
+                  message: 'Country is required.'
+                  groups: [new, edit]
+
+        latitude:
+            - NotBlank:
+                  message: 'Latitude cannot be empty.'
+                  groups: [new, edit]
+
+        longitude:
+            - NotBlank:
+                  message: 'Longitude cannot be empty.'
+                  groups: [new, edit]
+
+App\Entity\Measurement:
+    properties:
+        location:
+            - NotNull:
+                  message: 'Location must be selected.'
+                  groups: [new, edit]
+
+        date:
+            - NotBlank:
+                  message: 'Date is required.'
+                  groups: [new, edit]
+
+        celsius:
+            - NotBlank:
+                  message: 'Temperature (°C) is required.'
+                  groups: [new, edit]
+            - Type:
+                  type: numeric
+                  message: 'Temperature must be a number.'
+                  groups: [new, edit]
+
+        humidity:
+            - NotBlank:
+                  message: 'Humidity is required.'
+                  groups: [new, edit]
+            - Type:
+                  type: numeric
+                  message: 'Humidity must be a number.'
+                  groups: [new, edit]
+            - Range:
+                  min: 0
+                  max: 100
+                  notInRangeMessage: 'Humidity must be between {{ min }}% and {{ max }}%.'
+                  groups: [new, edit]
+
+        pressure:
+            - NotBlank:
+                  message: 'Pressure is required.'
+                  groups: [new, edit]
+            - Type:
+                  type: numeric
+                  message: 'Pressure must be a number.'
+                  groups: [new, edit]
